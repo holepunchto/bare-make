@@ -69,6 +69,29 @@ test(
   }
 )
 
+test('minimum version', { timeout: 120000, skip: os.platform() !== 'darwin' }, async (t) => {
+  const cwd = path.resolve(__dirname, 'test/fixtures/minimum-version')
+
+  await t.execution(
+    make.generate({
+      cwd,
+      cache: false,
+      minimumVersion: '14.4',
+      define: ['EXPECTED_MINIMUM_VERSION=140400'],
+      stdio: 'inherit'
+    })
+  )
+
+  await t.execution(make.build({ cwd, clean: true, stdio: 'inherit' }))
+})
+
+test('minimum version, platform without one', async (t) => {
+  await t.exception(
+    make.generate({ platform: 'linux', arch: 'x64', minimumVersion: '1' }),
+    /UNSUPPORTED_MINIMUM_VERSION/
+  )
+})
+
 test('color', { timeout: 120000 }, async (t) => {
   const cwd = path.resolve(__dirname, 'test/fixtures/basic')
 

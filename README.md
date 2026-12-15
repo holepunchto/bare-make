@@ -73,6 +73,7 @@ Flags include:
 --arch|-a <name>                     The operating system architecture to build for
 --simulator                          Build for a simulator
 --environment|-e <name>              The environment to build for
+--minimum-version <version>          The lowest version of the platform to build for
 --no-cache                           Disregard the build variable cache
 --preset <name>                      The preset to use
 --debug|-d                           Configure a debug build

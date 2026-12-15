@@ -13,6 +13,7 @@ const generate = command(
   flag('--arch|-a <name>', 'The operating system architecture to build for'),
   flag('--simulator', 'Build for a simulator'),
   flag('--environment|-e <name>', 'The environment to build for'),
+  flag('--minimum-version <version>', 'The lowest version of the platform to build for'),
   flag('--no-cache', 'Disregard the build variable cache'),
   flag('--preset <name>', 'The preset to use'),
   flag('--debug|-d', 'Configure a debug build'),
@@ -35,6 +36,7 @@ const generate = command(
       arch,
       simulator,
       environment,
+      minimumVersion,
       cache,
       preset,
       debug,
@@ -55,6 +57,7 @@ const generate = command(
         arch,
         simulator,
         environment,
+        minimumVersion,
         cache,
         preset,
         debug,
@@ -68,7 +71,9 @@ const generate = command(
         stdio: 'inherit'
       })
     } catch (err) {
-      if (err && err.code === 'UNKNOWN_TOOLCHAIN') console.error(err)
+      if (err && (err.code === 'UNKNOWN_TOOLCHAIN' || err.code === 'UNSUPPORTED_MINIMUM_VERSION')) {
+        console.error(err)
+      }
       process.exitCode = 1
     }
   }
